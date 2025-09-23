@@ -1,98 +1,290 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+// 🏠 TELA PRINCIPAL (HOME)
+// ========================================
+// Esta é a primeira tela que o usuário vê após fazer login
+// Aqui você pode colocar o conteúdo principal do seu app
+//
+// 📝 INSTRUÇÕES PARA SEU AMIGO:
+// 1. Personalize a mensagem de boas-vindas
+// 2. Adicione cards com funcionalidades do seu app
+// 3. Troque as cores no StyleSheet
+// 4. Adicione sua logo onde está marcado
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
+import { useAuth } from '../../contexts/AuthContextFirebase';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const { user } = useAuth();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  // 🎯 FUNÇÕES DE EXEMPLO
+  // =====================
+  // SEU AMIGO PODE SUBSTITUIR ESSAS FUNÇÕES PELAS FUNCIONALIDADES REAIS DO APP
+  
+  const handleFeature1 = () => {
+    Alert.alert('Funcionalidade 1', 'Aqui você pode implementar uma funcionalidade específica do seu app!');
+  };
+
+  const handleFeature2 = () => {
+    Alert.alert('Funcionalidade 2', 'Esta é outra funcionalidade que seu amigo pode personalizar!');
+  };
+
+  const handleFeature3 = () => {
+    Alert.alert('Funcionalidade 3', 'Mais uma funcionalidade para ser desenvolvida!');
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      
+      {/* 🎨 CABEÇALHO DE BOAS-VINDAS */}
+      {/* =========================== */}
+      <View style={styles.header}>
+        {/* 
+        📸 SEU AMIGO PODE ADICIONAR UMA LOGO AQUI:
+        <Image 
+          source={require('@/assets/images/logo.png')} 
+          style={styles.logo}
+        />
+        */}
+        <Text style={styles.welcomeText}>
+          Olá, {user?.displayName || 'Usuário'}! 👋
+        </Text>
+        <Text style={styles.subwelcomeText}>
+          Bem-vindo ao seu app personalizado
+        </Text>
+      </View>
+      {/* 📊 SEÇÃO DE ESTATÍSTICAS */}
+      {/* ======================== */}
+      <View style={styles.statsContainer}>
+        <Text style={styles.sectionTitle}>📊 Estatísticas</Text>
+        <View style={styles.statsRow}>
+          <View style={styles.statCard}>
+            <Text style={styles.statNumber}>42</Text>
+            <Text style={styles.statLabel}>Total de Itens</Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statNumber}>7</Text>
+            <Text style={styles.statLabel}>Esta Semana</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* 🚀 FUNCIONALIDADES PRINCIPAIS */}
+      {/* ============================= */}
+      <View style={styles.featuresContainer}>
+        <Text style={styles.sectionTitle}>🚀 Funcionalidades</Text>
+        
+        {/* Card 1 */}
+        <TouchableOpacity style={styles.featureCard} onPress={handleFeature1}>
+          <View style={styles.featureIcon}>
+            <Text style={styles.featureEmoji}>📱</Text>
+          </View>
+          <View style={styles.featureContent}>
+            <Text style={styles.featureTitle}>Funcionalidade 1</Text>
+            <Text style={styles.featureDescription}>
+              Descrição da primeira funcionalidade que seu amigo vai implementar
+            </Text>
+          </View>
+          <Text style={styles.featureArrow}>→</Text>
+        </TouchableOpacity>
+
+        {/* Card 2 */}
+        <TouchableOpacity style={styles.featureCard} onPress={handleFeature2}>
+          <View style={styles.featureIcon}>
+            <Text style={styles.featureEmoji}>⚡</Text>
+          </View>
+          <View style={styles.featureContent}>
+            <Text style={styles.featureTitle}>Funcionalidade 2</Text>
+            <Text style={styles.featureDescription}>
+              Aqui vai a descrição da segunda funcionalidade
+            </Text>
+          </View>
+          <Text style={styles.featureArrow}>→</Text>
+        </TouchableOpacity>
+
+        {/* Card 3 */}
+        <TouchableOpacity style={styles.featureCard} onPress={handleFeature3}>
+          <View style={styles.featureIcon}>
+            <Text style={styles.featureEmoji}>🎯</Text>
+          </View>
+          <View style={styles.featureContent}>
+            <Text style={styles.featureTitle}>Funcionalidade 3</Text>
+            <Text style={styles.featureDescription}>
+              Mais uma funcionalidade para ser personalizada
+            </Text>
+          </View>
+          <Text style={styles.featureArrow}>→</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* 💡 DICAS PARA PERSONALIZAÇÃO */}
+      {/* ============================ */}
+      <View style={styles.tipsContainer}>
+        <Text style={styles.sectionTitle}>💡 Dicas de Personalização</Text>
+        <View style={styles.tipCard}>
+          <Text style={styles.tipText}>
+            • Troque os emojis dos cards pelas suas próprias imagens
+          </Text>
+          <Text style={styles.tipText}>
+            • Modifique as cores no arquivo de estilos
+          </Text>
+          <Text style={styles.tipText}>
+            • Substitua as funções de exemplo pelas suas funcionalidades
+          </Text>
+          <Text style={styles.tipText}>
+            • Adicione mais cards conforme necessário
+          </Text>
+        </View>
+      </View>
+
+      {/* Espaçamento final */}
+      <View style={styles.bottomSpacing} />
+    </ScrollView>
   );
 }
 
+// 🎨 ESTILOS DA TELA
+// ==================
+// SEU AMIGO PODE PERSONALIZAR TODAS ESSAS CORES E TAMANHOS
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: '#f8f9fa', // 👈 Cor de fundo principal
+  },
+  header: {
+    padding: 24,
+    paddingTop: 60, // Espaço para a status bar
+    backgroundColor: '#007AFF', // 👈 Cor do cabeçalho
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
+  // logo: {
+  //   width: 60,
+  //   height: 60,
+  //   alignSelf: 'center',
+  //   marginBottom: 16,
+  // },
+  welcomeText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#fff',
+    textAlign: 'center',
+  },
+  subwelcomeText: {
+    fontSize: 16,
+    color: '#fff',
+    textAlign: 'center',
+    marginTop: 8,
+    opacity: 0.9,
+  },
+  statsContainer: {
+    padding: 24,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1a1a1a',
+    marginBottom: 16,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  statCard: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 16,
+    alignItems: 'center',
+    flex: 1,
+    marginHorizontal: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  statNumber: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#007AFF', // 👈 Cor dos números
+  },
+  statLabel: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 4,
+  },
+  featuresContainer: {
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+  },
+  featureCard: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 16,
+    marginBottom: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  stepContainer: {
-    gap: 8,
+  featureIcon: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#f0f9ff', // 👈 Cor de fundo dos ícones
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  featureEmoji: {
+    fontSize: 24,
+  },
+  featureContent: {
+    flex: 1,
+  },
+  featureTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#1a1a1a',
+    marginBottom: 4,
+  },
+  featureDescription: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 20,
+  },
+  featureArrow: {
+    fontSize: 18,
+    color: '#007AFF',
+    fontWeight: 'bold',
+  },
+  tipsContainer: {
+    paddingHorizontal: 24,
+    paddingBottom: 24,
+  },
+  tipCard: {
+    backgroundColor: '#e8f5e8', // 👈 Cor de fundo das dicas
+    padding: 20,
+    borderRadius: 16,
+    borderLeftWidth: 4,
+    borderLeftColor: '#22c55e', // 👈 Cor da borda das dicas
+  },
+  tipText: {
+    fontSize: 14,
+    color: '#166534', // 👈 Cor do texto das dicas
+    lineHeight: 22,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  bottomSpacing: {
+    height: 24,
   },
 });

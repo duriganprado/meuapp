@@ -1,14 +1,18 @@
-import { View, type ViewProps } from 'react-native';
+import React from 'react';
+import { View, ViewProps } from 'react-native';
 
-import { useThemeColor } from '@/hooks/use-theme-color';
+// Componente leve ThemedView usado por componentes que foram simplificados durante cleanup.
+// Mantém compatibilidade com o projeto web/expo sem adicionar dependências extras.
 
-export type ThemedViewProps = ViewProps & {
-  lightColor?: string;
-  darkColor?: string;
-};
+export type ThemedViewProps = ViewProps;
 
-export function ThemedView({ style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
-  const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
-
-  return <View style={[{ backgroundColor }, style]} {...otherProps} />;
+export function ThemedView(props: ThemedViewProps) {
+  const { children, style, ...rest } = props;
+  return (
+    <View style={style} {...rest}>
+      {children}
+    </View>
+  );
 }
+
+export default ThemedView;
